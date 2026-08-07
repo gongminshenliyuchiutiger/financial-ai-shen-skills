@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- 瀏覽器標題 (完全吻合需求規範) -->
+    <title>金融基礎教育AI神技能下載暨說明系統</title>
+    
+    <!-- Font Awesome 6.5.1 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS 3.4.1 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                screens: {
+                    'xs': '375px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        tech: {
+                            400: '#38bdf8',
+                            500: '#06b6d4',
+                        },
+                        darkbg: '#090d16',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- SortableJS CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+
+    <style>
+        /* 全局客製化 CSS */
+        html, body {
+            background-color: #090d16;
+            color: #f3f4f6;
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* 網頁左下角吉祥物 Neon Rainbow Glow & Jitter/Shake Animation */
+        @keyframes rainbowNeon {
+            0% { filter: drop-shadow(0 0 6px #ff0055) drop-shadow(0 0 15px #ff0055); }
+            20% { filter: drop-shadow(0 0 10px #ffaa00) drop-shadow(0 0 20px #ffaa00); }
+            40% { filter: drop-shadow(0 0 10px #00ff66) drop-shadow(0 0 20px #00ff66); }
+            60% { filter: drop-shadow(0 0 12px #00ccff) drop-shadow(0 0 25px #00ccff); }
+            80% { filter: drop-shadow(0 0 10px #9900ff) drop-shadow(0 0 20px #9900ff); }
+            100% { filter: drop-shadow(0 0 6px #ff0055) drop-shadow(0 0 15px #ff0055); }
+        }
+
+        @keyframes neonJitter {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1.05); }
+            15% { transform: translate(-2px, 2px) rotate(-2deg) scale(1.08); }
+            30% { transform: translate(2px, -2px) rotate(2deg) scale(1.06); }
+            45% { transform: translate(-2px, -2px) rotate(-1.5deg) scale(1.09); }
+            60% { transform: translate(2px, 1px) rotate(1.5deg) scale(1.07); }
+            75% { transform: translate(-1px, 2px) rotate(-2deg) scale(1.08); }
+            90% { transform: translate(2px, -1px) rotate(1deg) scale(1.06); }
+            100% { transform: translate(0, 0) rotate(0deg) scale(1.05); }
+        }
+
+        .mascot-container {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            z-index: 9999;
+            user-select: none;
+            touch-action: none;
+            transition: transform 0.1s ease-out;
+        }
+
+        @media (min-width: 640px) {
+            .mascot-container {
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+        }
+
+        .mascot-container:hover, .mascot-container:active {
+            cursor: grab;
+        }
+
+        .mascot-img-wrapper {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* 懸停會霓虹彩色發光抖動 */
+        .mascot-container:hover .mascot-img-wrapper,
+        .mascot-container:active .mascot-img-wrapper {
+            animation: rainbowNeon 2s linear infinite, neonJitter 0.18s ease-in-out infinite;
+        }
+
+        /* 玻璃切面與流光背景 */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-glow {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.15);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-100 selection:bg-brand-500 selection:text-black min-h-screen flex flex-col justify-between">
+
+    <!-- 背景動態 SVG 渲染 -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-25 overflow-hidden">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3" />
+                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.3" />
+                </linearGradient>
+            </defs>
+            <path d="M0,150 Q500,300 1000,150 T2000,150" fill="none" stroke="url(#bgGrad)" stroke-width="2">
+                <animate attributeName="d" dur="12s" repeatCount="indefinite"
+                    values="M0,150 Q500,300 1000,150 T2000,150;
+                            M0,200 Q500,80 1000,200 T2000,200;
+                            M0,150 Q500,300 1000,150 T2000,150" />
+            </path>
+        </svg>
+    </div>
+
+    <!-- 主要內容區 -->
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 sm:space-y-12">
+
+        <!-- Hero 區域 -->
+        <section class="text-center space-y-3 sm:space-y-4 pt-2 sm:pt-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-panel border border-brand-500/30 text-brand-400 text-[11px] sm:text-xs font-semibold">
+                <i class="fa-solid fa-sparkles"></i> 適合 Gemini 與各大 AI 平台
+            </div>
+            
+            <!-- 網頁主要標題 (唯一保留的大標題，避免重複) -->
+            <h1 class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-brand-400 to-tech-400 tracking-tight leading-tight px-2">
+                金融基礎教育AI神技能下載暨說明系統
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-xs sm:text-sm md:text-base text-gray-300 leading-relaxed px-2">
+                專為 K-12 教師設計！包含三大通用 AI 提示詞 (Skill / Prompt) 檔案下載。引導課堂活動設計、申請<span class="text-amber-400 font-semibold">試教獎勵金</span>及撰寫<span class="text-tech-400 font-semibold">30頁成果徵選</span>報告。
+            </p>
+        </section>
+
+
+        <!-- 三大 AI 神技能下載專區 (僅保留下載按鈕) -->
+        <section id="skills-section" class="space-y-4 sm:space-y-6">
+            <div class="flex flex-wrap items-center justify-between border-b border-gray-800 pb-3 gap-2">
+                <h2 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cubes-stacked text-brand-500"></i> 三大 AI 神技能檔案下載
+                </h2>
+                <span class="text-[11px] sm:text-xs text-gray-400 flex items-center gap-1">
+                    <i class="fa-solid fa-grip-vertical text-brand-400"></i> 按住卡片可自由排序
+                </span>
+            </div>
+
+            <!-- Sortable 拖曳容器 -->
+            <div id="skills-sortable-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+                <!-- 技能 1: 金融基礎教育課程神顧問 -->
+                <div class="skill-card glass-panel p-5 sm:p-6 rounded-3xl border border-gray-800 hover:border-brand-500/60 transition flex flex-col justify-between shadow-xl relative group">
+                    <div class="absolute top-4 right-4 text-gray-600 group-hover:text-brand-400 cursor-grab p-1">
+                        <i class="fa-solid fa-grip-vertical text-base sm:text-lg"></i>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center space-x-3 pr-6">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-brand-400 text-xl sm:text-2xl">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <div>
+                                <span class="px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-300 text-[10px] sm:text-[11px] font-semibold">日常備課首選</span>
+                                <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">金融基礎教育課程神顧問</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            適合日常備課、探索學習目標、選擇金管會官方教材與設計 40-50 分鐘教學活動。
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="text-[10px] sm:text-[11px] bg-gray-800/80 text-gray-300 px-2 py-0.5 rounded"><i class="fa-solid fa-bullseye text-brand-400"></i> 七大金融主題</span>
+                            <span class="text-[10px] sm:text-[11px] bg-gray-800/80 text-gray-300 px-2 py-0.5 rounded"><i class="fa-solid fa-link text-tech-400"></i> HTML超連結</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 sm:pt-6 mt-4 sm:mt-6 border-t border-gray-800/80">
+                        <a href="AIshenskills/金融基礎教育課程神顧問.md" download class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-brand-600 text-black font-extrabold text-xs sm:text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
+                            <i class="fa-solid fa-download text-base"></i> 下載 金融基礎教育課程神顧問 .md
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 技能 2: 金融教案試教獎勵輔導員 -->
+                <div class="skill-card glass-panel p-5 sm:p-6 rounded-3xl border border-gray-800 hover:border-tech-400/60 transition flex flex-col justify-between shadow-xl relative group">
+                    <div class="absolute top-4 right-4 text-gray-600 group-hover:text-tech-400 cursor-grab p-1">
+                        <i class="fa-solid fa-grip-vertical text-base sm:text-lg"></i>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center space-x-3 pr-6">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-tech-500/10 border border-tech-500/30 flex items-center justify-center text-tech-400 text-xl sm:text-2xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <span class="px-2 py-0.5 rounded-full bg-tech-500/20 text-tech-300 text-[10px] sm:text-[11px] font-semibold">1-2節試教領獎勵</span>
+                                <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">金融教案試教獎勵輔導員</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            適合規劃 1-2 節課試教，並自動生成符合規定的「教學實施回饋意見表」及照片規範。
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="text-[10px] sm:text-[11px] bg-gray-800/80 text-gray-300 px-2 py-0.5 rounded"><i class="fa-solid fa-camera text-tech-400"></i> 3張佐證照片</span>
+                            <span class="text-[10px] sm:text-[11px] bg-gray-800/80 text-gray-300 px-2 py-0.5 rounded"><i class="fa-solid fa-hand-holding-dollar text-green-400"></i> 試教獎勵金</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 sm:pt-6 mt-4 sm:mt-6 border-t border-gray-800/80">
+                        <a href="AIshenskills/金融教案試教獎勵輔導員.md" download class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-tech-500 to-cyan-600 text-black font-extrabold text-xs sm:text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg shadow-tech-500/20">
+                            <i class="fa-solid fa-download text-base"></i> 下載 金融教案試教獎勵輔導員 .md
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 技能 3: 金融教學實施成果徵選輔導員 -->
+                <div class="skill-card glass-panel p-5 sm:p-6 rounded-3xl border border-gray-800 hover:border-purple-400/60 transition flex flex-col justify-between shadow-xl relative group">
+                    <div class="absolute top-4 right-4 text-gray-600 group-hover:text-purple-400 cursor-grab p-1">
+                        <i class="fa-solid fa-grip-vertical text-base sm:text-lg"></i>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center space-x-3 pr-6">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl sm:text-2xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div>
+                                <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] sm:text-[11px] font-semibold">成果徵選 (30頁內)</span>
+                                <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">金融教學實施成果徵選輔導員</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            適合參與成果徵選（型式一/二/三），撰寫 30 頁以內的成果報告、社群共備與差異化分析。
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="text-[10px] sm:text-[11px] bg-gray-800/80 text-gray-300 px-2 py-0.5 rounded"><i class="fa-solid fa-file-lines text-purple-400"></i> 30頁規範導引</span>
+                            <span class="text-[10px] sm:text-[11px] bg-gray-800/80 text-gray-300 px-2 py-0.5 rounded"><i class="fa-solid fa-medal text-brand-400"></i> 全國競賽特優</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 sm:pt-6 mt-4 sm:mt-6 border-t border-gray-800/80">
+                        <a href="AIshenskills/金融教學實施成果徵選輔導員.md" download class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20">
+                            <i class="fa-solid fa-download text-base"></i> 下載 金融教學實施成果徵選輔導員 .md
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 3 種簡便使用方法示範區 -->
+        <section class="space-y-4 sm:space-y-6">
+            <div class="border-b border-gray-800 pb-3">
+                <h2 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-rocket text-amber-400"></i> 如何將檔案放到 Gemini 中運作？（3種簡便方法）
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                <!-- 方法 A -->
+                <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-gray-800 space-y-2">
+                    <div class="inline-flex items-center gap-2 font-bold text-brand-400 text-xs sm:text-sm">
+                        <i class="fa-solid fa-file-arrow-up"></i> 方法 A：將下載檔案貼上 Gemini
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        開啟下載的 `.md` 檔案全選複製內文，開啟 <a href="https://gemini.google.com/" target="_blank" class="text-tech-400 underline font-semibold">Gemini 網頁版</a> 貼上發送即可開始。
+                    </p>
+                </div>
+
+                <!-- 方法 B -->
+                <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-gray-800 space-y-2">
+                    <div class="inline-flex items-center gap-2 font-bold text-tech-400 text-xs sm:text-sm">
+                        <i class="fa-solid fa-gem"></i> 方法 B：建立為 Gemini Gems 寶石
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        在 Gemini 左側「Gems 寶石庫」→「建立新 Gem」，將下載檔案文字貼入 Instructions 儲存使用。
+                    </p>
+                </div>
+
+                <!-- 方法 C -->
+                <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-gray-800 space-y-2 sm:col-span-2 md:col-span-1">
+                    <div class="inline-flex items-center gap-2 font-bold text-purple-400 text-xs sm:text-sm">
+                        <i class="fa-solid fa-code"></i> 方法 C：Google Workspace / Claude
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        將下載之 `.md` 檔放置於支援 Custom Skills 的 AI 工具（如 Antigravity IDE）做為 System Prompt。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 Footer (完全遵照用戶規範要求) -->
+    <footer class="relative z-10 glass-panel border-t border-gray-800 mt-12 sm:mt-16 py-6 sm:py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-3 sm:space-y-4">
+            
+            <!-- FB 粉絲專頁 ICON 快樂鯉魚秋老虎 (在 Copyright 正上方) -->
+            <div class="flex items-center justify-center">
+                <a href="https://www.facebook.com/happyliyuchilltiger/" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-2 sm:gap-2.5 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full glass-panel-glow border border-blue-500/40 text-blue-300 font-bold hover:text-white hover:border-blue-400 hover:scale-105 transition shadow-lg group text-xs sm:text-sm md:text-base">
+                    <i class="fa-brands fa-facebook text-lg sm:text-2xl text-blue-400 group-hover:animate-bounce"></i>
+                    <span>快樂鯉魚秋老虎</span>
+                </a>
+            </div>
+
+            <div class="w-12 sm:w-16 h-px bg-gray-800 mx-auto my-1.5"></div>
+
+            <!-- Copyright 宣告 (完全吻合需求規範) -->
+            <p class="text-xs sm:text-sm font-semibold tracking-wider text-gray-400">
+                Copyright © Liyuchiutiger Gongminshen
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- 網頁左下角吉祥物 Mascot (image/LiyuChillGuy.svg) -->
+    <!-- 懸停會霓虹彩色發光抖動，可以移動到任何地方 (Draggable + RWD 彈性縮放) -->
+    <div id="mascot-container" class="mascot-container" title="吉祥物 LiyuChillGuy：按住可隨意拖曳移到畫面的任何地方！Hover 會發光抖動喔！">
+        <div class="mascot-img-wrapper">
+            <img src="image/LiyuChillGuy.svg" alt="LiyuChillGuy Mascot 吉祥物" class="w-24 h-24 xs:w-28 xs:h-28 sm:w-36 sm:h-36 drop-shadow-2xl select-none pointer-events-none" />
+        </div>
+    </div>
+
+
+    <!-- JS 邏輯腳本區 -->
+    <script>
+        // 初始化 SortableJS 與吉祥物拖曳
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('skills-sortable-container');
+            if (container) {
+                new Sortable(container, {
+                    animation: 200,
+                    handle: '.cursor-grab',
+                    ghostClass: 'opacity-40'
+                });
+            }
+
+            initMascotDrag();
+        });
+
+        // 吉祥物自由拖曳 (支援 Touch & Mouse, 動態 RWD 視窗邊界限制)
+        function initMascotDrag() {
+            const mascot = document.getElementById('mascot-container');
+            if (!mascot) return;
+
+            let isDragging = false;
+            let startX, startY;
+            let initialLeft, initialTop;
+
+            function onStart(e) {
+                isDragging = true;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+                startX = clientX;
+                startY = clientY;
+
+                const rect = mascot.getBoundingClientRect();
+                initialLeft = rect.left;
+                initialTop = rect.top;
+
+                mascot.style.bottom = 'auto';
+                mascot.style.right = 'auto';
+                mascot.style.left = `${initialLeft}px`;
+                mascot.style.top = `${initialTop}px`;
+
+                document.addEventListener('mousemove', onMove);
+                document.addEventListener('mouseup', onEnd);
+                document.addEventListener('touchmove', onMove, { passive: false });
+                document.addEventListener('touchend', onEnd);
+            }
+
+            function onMove(e) {
+                if (!isDragging) return;
+                if (e.cancelable) e.preventDefault();
+
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+                const deltaX = clientX - startX;
+                const deltaY = clientY - startY;
+
+                let newLeft = initialLeft + deltaX;
+                let newTop = initialTop + deltaY;
+
+                const maxLeft = window.innerWidth - mascot.offsetWidth;
+                const maxTop = window.innerHeight - mascot.offsetHeight;
+
+                newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+                newTop = Math.max(0, Math.min(newTop, maxTop));
+
+                mascot.style.left = `${newLeft}px`;
+                mascot.style.top = `${newTop}px`;
+            }
+
+            function onEnd() {
+                isDragging = false;
+                document.removeEventListener('mousemove', onMove);
+                document.removeEventListener('mouseup', onEnd);
+                document.removeEventListener('touchmove', onMove);
+                document.removeEventListener('touchend', onEnd);
+            }
+
+            mascot.addEventListener('mousedown', onStart);
+            mascot.addEventListener('touchstart', onStart, { passive: false });
+        }
+    </script>
+</body>
+</html>
